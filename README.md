@@ -36,6 +36,4 @@ npx prisma studio
 ```
 Nu skulle du gerne kunne se en oversigt over dine modeller og data i din browser. Det er Prismas admin-panel til din database.
 
-Klik på en af modellerne til venstre hvis du vil se og redigere data.# dga-api-ts-sqlite
-# fithub-api-ts-sqlite
-# monster-api-ts-sqlite
+Klik på en af modellerne til venstre hvis du vil se og redigere data.

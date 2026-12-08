@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { prisma } from '../prisma.js';
 import { Slugify, toBoolean } from '../utils/formatter.js';
+import { withImageUrl } from '../utils/imageUrl.js';
 
 export const getRecords = async (req: Request, res: Response) => {
   try {
@@ -15,7 +16,10 @@ export const getRecords = async (req: Request, res: Response) => {
         }
       }
     });
-    res.json(data);
+    res.json(data.map(favorite => ({
+      ...favorite,
+      product: withImageUrl(req, favorite.product),
+    })));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to fetch products' });

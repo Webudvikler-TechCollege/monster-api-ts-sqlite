@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { prisma } from '../prisma.js';
 import { Slugify, toBoolean } from '../utils/formatter.js';
+import { withImageUrl } from '../utils/imageUrl.js';
 
 export const getRecords = async (req: Request, res: Response) => {
   try {
@@ -13,7 +14,7 @@ export const getRecords = async (req: Request, res: Response) => {
         stock: true
       }
     });
-    res.json(data);
+    res.json(data.map(product => withImageUrl(req, product)));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to fetch products' });
@@ -26,8 +27,11 @@ export const getRecord = async (req: Request, res: Response) => {
     const data = await prisma.product.findUnique({
       where: { id: Number(id) },
     });
-    if (!data) res.status(404).json({ error: 'Product not found' });
-    res.json(data);
+    if (!data) {
+      res.status(404).json({ error: 'Product not found' });
+      return;
+    }
+    res.json(withImageUrl(req, data));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to fetch product' });
@@ -53,7 +57,7 @@ export const createRecord = async (req: Request, res: Response) => {
         isActive: toBoolean(isActive),
       },
     });
-    res.status(201).json(product);
+    res.status(201).json(withImageUrl(req, product));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to create product' });
@@ -83,7 +87,7 @@ export const updateRecord = async (req: Request, res: Response) => {
       where: { id: Number(id) },
       data: dataToUpdate,
     });
-    res.status(201).json(product);
+    res.status(201).json(withImageUrl(req, product));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to update product' });

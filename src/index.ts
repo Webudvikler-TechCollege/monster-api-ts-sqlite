@@ -13,6 +13,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 dotenv.config();
+
+const port = process.env.SERVERPORT || 3000
+
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }))
@@ -26,6 +29,6 @@ app.use('/api/users', userRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/favorites', favoriteRoutes);
 
-app.listen(4000, () => {
-  console.log('Server running on http://localhost:4000');
+app.listen(port, () => {
+  console.log(`Server running on http://localhost:${port}`);
 });
